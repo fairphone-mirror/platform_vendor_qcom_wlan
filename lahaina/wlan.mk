@@ -1,5 +1,5 @@
-# Add supported chips for autodetection 
-TARGET_WLAN_CHIP := qca6750
+# Add supported chips for autodetection
+TARGET_WLAN_CHIP := wlan qca6750
 
 WLAN_CHIPSET := qca_cld3
 
