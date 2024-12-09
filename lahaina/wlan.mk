@@ -1,5 +1,5 @@
 # Add supported chips for autodetection
-TARGET_WLAN_CHIP := wlan qca6750
+TARGET_WLAN_CHIP := qca6750
 
 WLAN_CHIPSET := qca_cld3
 
@@ -39,7 +39,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 ######## For multiple ko support ########
 
 # WLAN driver configuration file
-ifeq ($(strip $(shell expr $(words $(strip $(TARGET_WLAN_CHIP))) \>= 2)), 1)
+ifeq ($(strip $(shell expr $(words $(strip $(TARGET_WLAN_CHIP))) \>= 1)), 1)
 PRODUCT_COPY_FILES += \
 		      $(foreach chip, $(TARGET_WLAN_CHIP), \
 		      device/qcom/wlan/lahaina/WCNSS_qcom_cfg_$(chip).ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/$(chip)/WCNSS_qcom_cfg.ini)
